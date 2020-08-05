@@ -32,11 +32,11 @@ Video:
 Output/Streaming:
 * Encoder: NVENC or x264
 * Rate Control: CBR
-* Bitrate: 600Kbps
-* Preset: Quality (NVENC) or veryfast (x264)
+* Bitrate: 400 ~ 800 Kbps
 
 Advanced/Video:
 * Color Space: 709
+* Color Range: Partial
 
 # Experimental Smoothening
 
