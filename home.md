@@ -4,7 +4,7 @@ Copy this project into your Assets folder in Unity.
 
 # Create a shader recorder
 
-Select your avatar (the GameObject with humanoid Animator) and click menu `ShaderMotion/Create Shader Recorder`. The recorder will be created as a SkinnedMeshRenderer, which outputs motion data to screen. The motion data is currently a 6x45 grid of colored blocks on the left or right side of the screen. The material property "Layer" determines it's on left or right.
+Select your avatar (the GameObject with humanoid Animator) and click menu `ShaderMotion/Create Shader Recorder`. The recorder will be created as a SkinnedMeshRenderer, which outputs motion data to screen. The motion data is currently a 6x45 grid of colored blocks on the left or right side of the screen. The material property "Layer" determines it's on left or right. By default the motion data is set to be visible only in **orthographic camera with farClip = 0** in order to reduce interference.
 
 The `rootBone` property of this SkinnedMeshRenderer determines the origin of recording space. It's set to be the recorder by default but it can be any Transform. You may add an emote/gesture toggle to keep it fixed in world space, so that your locomotion is recorded.
 
