@@ -1,0 +1,55 @@
+work in progress
+
+# Bone rotation
+
+Bone rotation is expressed by swing-twist angles, instead of euler angles or quaternion,
+for compatibility with Unity's muscle system and straightforward linear interpolation.
+Each bone is re-oriented so that x-axis is used for twist (axial motion)
+and yz-axes are used for swing (spherical motion).
+Swing-twist angles can be converted to quaternion with the following C# code: 
+
+```
+Quaternion SwingTwist(Vector3 angles) {
+	var anglesYZ = new Vector3(0, angles.y, angles.z);
+	return Quaternion.AngleAxis(anglesYZ.magnitude, anglesYZ.normalized)
+		* Quaternion.AngleAxis(angles.x, new Vector3(1, 0, 0));
+}
+```
+
+The bone re-orientation is done by Unity's animation system when avatar is imported.
+Its exact axes are given by Unity internal methods `Avatar.GetPostRotation` and `Avatar.GetLimitSign`,
+and **it's not the axes of the bone Transform**.
+For reference, we provide a table of bone orientations when the avatar is in T-pose,
+with Unity's axes convention +X = right, +Y = up, +Z = forward.
+
+| Bone Name                    | x-axis | y-axis | z-axis |
+|:-----------------------------|:-------|:-------|:-------|
+| Spine/(Upper)Chest/Neck/Head | +Y     | -Z     | -X     |
+| LeftEye                      |        | -Y     | -X     |
+| RightEye                     |        | +Y     | -X     |
+| Jaw                          |        | TBD    | TBD    |
+| Left UpperLeg/Foot           | -Y     | -Z     | +X     |
+| Left LowerLeg                | -Y     | +Z     | -X     |
+| Right UpperLeg/Foot          | +Y     | +Z     | +X     |
+| Right LowerLeg               | +Y     | -Z     | -X     |
+| Left/Right Toes              |        |        | +X     |
+| Left Shoulder/UpperArm/Hand  | -X     | -Y     | -Z     |
+| Left LowerArm                | -X     | +Z     | -Y     |
+| Right Shoulder/UpperArm/Hand | -X     | +Y     | +Z     |
+| Right LowerArm               | -X     | -Z     | +Y     |
+| Left Thumb                   |        | -X-Z   | +Y     |
+| Left Index/Middle            |        | +Y     | -Z     |
+| Left Ring/Little             |        | -Y     | -Z     |
+| Right Thumb                  |        | -X+Z   | -Y     |
+| Right Index/Middle           |        | -Y     | +Z     |
+| Right Ring/Little            |        | +Y     | +Z     |
+
+Note finger orientations are applied to all three bones Proximal/Intermediate/Distal.
+Some entries are missing because the bones can't rotate in certain axes.
+Axes for right limbs can be derived from left ones by flipping signs on ±Y and ±Z.
+
+A bone rotation is computed from its relaxed pose relative to its parent bone.
+The relaxed pose, aka motorcycle pose, can be seen in Unity animator when all muscles are set to 0.
+**The resulting swing-twist angles should match Unity animator's muscle values up to scaling.**
+For example, the yz-angles of the bone `Left Thumb Proximal` should approximates
+the muscle values of `Left Thumb Spread`, `Left Thumb 1 Stretched` multiplied by the bone's angle limit.
