@@ -1,5 +1,3 @@
-work in progress
-
 # Bone rotation
 
 Bone rotation is expressed by swing-twist angles, instead of euler angles or quaternion,
@@ -22,27 +20,18 @@ and **it's not the axes of the bone Transform**.
 For reference, we provide a table of bone orientations when the avatar is in T-pose,
 with Unity's axes convention +X = right, +Y = up, +Z = forward.
 
-| Bone Name                    | x-axis | y-axis | z-axis |
-|:-----------------------------|:-------|:-------|:-------|
-| Spine/(Upper)Chest/Neck/Head | +Y     | -Z     | -X     |
-| LeftEye                      |        | -Y     | -X     |
-| RightEye                     |        | +Y     | -X     |
-| Jaw                          |        | TBD    | TBD    |
-| Left UpperLeg/Foot           | -Y     | -Z     | +X     |
-| Left LowerLeg                | -Y     | +Z     | -X     |
-| Right UpperLeg/Foot          | +Y     | +Z     | +X     |
-| Right LowerLeg               | +Y     | -Z     | -X     |
-| Left/Right Toes              |        |        | +X     |
-| Left Shoulder/UpperArm/Hand  | -X     | -Y     | -Z     |
-| Left LowerArm                | -X     | +Z     | -Y     |
-| Right Shoulder/UpperArm/Hand | -X     | +Y     | +Z     |
-| Right LowerArm               | -X     | -Z     | +Y     |
-| Left Thumb                   |        | -X-Z   | +Y     |
-| Left Index/Middle            |        | +Y     | -Z     |
-| Left Ring/Little             |        | -Y     | -Z     |
-| Right Thumb                  |        | -X+Z   | -Y     |
-| Right Index/Middle           |        | -Y     | +Z     |
-| Right Ring/Little            |        | +Y     | +Z     |
+| Bone                         | x-axis | y-axis | z-axis | Bone                | x-axis | y-axis | z-axis |
+|:-----------------------------|:-------|:-------|:-------|:--------------------|:-------|:-------|:-------|
+| Spine/(Upper)Chest/Neck/Head | +Y     | -Z     | -X     | Left UpperLeg/Foot  | -Y     | -Z     | +X     |
+| LeftEye                      |        | -Y     | -X     | Left LowerLeg       | -Y     | +Z     | -X     |
+| RightEye                     |        | +Y     | -X     | Right UpperLeg/Foot | +Y     | +Z     | +X     |
+| Jaw                          |        | TBD    | TBD    | Right LowerLeg      | +Y     | -Z     | -X     |
+| Left Shoulder/UpperArm/Hand  | -X     | -Y     | -Z     | Left Thumb          |        | -X-Z   | +Y     |
+| Left LowerArm                | -X     | +Z     | -Y     | Left Index/Middle   |        | +Y     | -Z     |
+| Right Shoulder/UpperArm/Hand | -X     | +Y     | +Z     | Left Ring/Little    |        | -Y     | -Z     |
+| Right LowerArm               | -X     | -Z     | +Y     | Right Thumb         |        | -X+Z   | -Y     |
+|                              |        |        |        | Right Index/Middle  |        | -Y     | +Z     |
+| Left/Right Toes              |        |        | +X     | Right Ring/Little   |        | +Y     | +Z     |
 
 There are a few things worth noting in the table.
 * Some entries are not specified because the bones can't rotate in certain axes.
