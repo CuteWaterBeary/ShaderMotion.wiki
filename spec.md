@@ -44,12 +44,14 @@ with Unity's axes convention +X = right, +Y = up, +Z = forward.
 | Right Index/Middle           |        | -Y     | +Z     |
 | Right Ring/Little            |        | +Y     | +Z     |
 
-Note finger orientations are applied to all three bones Proximal/Intermediate/Distal.
-Some entries are missing because the bones can't rotate in certain axes.
-Axes for right limbs can be derived from left ones by flipping signs on ±Y and ±Z.
+There are a few things worth noting in the table.
+* Some entries are not specified because the bones can't rotate in certain axes.
+* Finger orientations are applied to all three bones Proximal/Intermediate/Distal.
+* Axes for right limbs can be derived from left ones by flipping signs of ±Y and ±Z.
+* X-axis may be the opposite of bone direction, because angle sign is baked into it.
 
 A bone rotation is computed from its relaxed pose relative to its parent bone.
 The relaxed pose, aka motorcycle pose, can be seen in Unity animator when all muscles are set to 0.
 **The resulting swing-twist angles should match Unity animator's muscle values up to scaling.**
-For example, the yz-angles of the bone `Left Thumb Proximal` should approximates
-the muscle values of `Left Thumb Spread`, `Left Thumb 1 Stretched` multiplied by the bone's angle limit.
+For example, the yz-angles of the bone `Left Thumb Proximal` should be approximately
+the muscle values of `Left Thumb Spread` & `Left Thumb 1 Stretched` multiplied by the bone's angle limit.
