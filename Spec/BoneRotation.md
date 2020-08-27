@@ -21,11 +21,11 @@ with Unity's axes convention +X = right, +Y = up, +Z = forward.
 | Left/Right Toes              |        |        | +X     | Right Ring/Little   |        | +Y     | +Z     |
 
 There are a few things worth noting in the table.
-* Some entries are not specified because the bones can't rotate in certain axes.
-* Finger orientations are applied to all three bones Proximal/Intermediate/Distal.
+* Some entries are omitted because the bones can't rotate in certain axes.
+* Finger orientations apply to all three bones Proximal/Intermediate/Distal.
 * Axes for right limbs can be derived from left ones by flipping signs of ±Y and ±Z.
 * X-axis may be the opposite of bone direction, because angle sign is baked into it.
-* Some axes, implicitly used by Unity's animation system, have signs flipped to match others.
+* Some axes implicitly used by Mecanim (like Shoulder x-axis) have signs flipped to match adjacent bones.
 * Hips's orientation matches rootQ in Unity and is not intended for swing-twist.
 
 # Bone rotation
@@ -35,9 +35,10 @@ The neutral pose, aka motorcycle pose, can be seen in avatar's muscle settings i
 and accessed by Unity internal method `Avatar.GetPreRotation`.
 The rotation is **expressed by swing-twist angles**, instead of euler angles or quaternion,
 for compatibility with Unity's muscle system and easier interpolation.
-Swing-twist angles can be converted to quaternion with the following C# code: 
+Here is C# for computing bone's rotation:
 
 ```
+boneLocalRotation = boneLocalNeutralRotation * SwingTwist(angles);
 Quaternion SwingTwist(Vector3 angles) {
 	var anglesYZ = new Vector3(0, angles.y, angles.z);
 	return Quaternion.AngleAxis(anglesYZ.magnitude, anglesYZ.normalized)
