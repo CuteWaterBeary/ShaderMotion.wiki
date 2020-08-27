@@ -1,10 +1,10 @@
 # Bone orientation
 
-Each bone is re-oriented when an avatar is imported into Unity.
+Unity calibrates bone orientations when an avatar is imported.
 In most cases, x-axis is used for twist (axial motion) and yz-axes are used for swing (spherical motion).
 Its exact values can be accessed by Unity internal methods `Avatar.GetPostRotation` and `Avatar.GetLimitSign`,
 and **they do not match the axes of the bone Transform**.
-For reference, we provide a table of bone orientations when the avatar is in T-pose,
+For reference, we provide a table of calibrated bone orientations when the avatar is in T-pose (facing forward),
 with Unity's axes convention +X = right, +Y = up, +Z = forward.
 
 | Bone                         | x-axis | y-axis | z-axis | Bone                | x-axis | y-axis | z-axis |
@@ -24,9 +24,9 @@ There are a few things worth noting in the table.
 * Some entries are omitted because the bones can't rotate in certain axes.
 * Finger orientations apply to all three bones Proximal/Intermediate/Distal.
 * Axes for right limbs can be derived from left ones by flipping signs of ±Y and ±Z.
-* X-axis may be the opposite of bone direction, because angle sign is baked into it.
+* X-axis may be the opposite of bone direction, because rotation sign is baked into it.
 * Some axes implicitly used by Mecanim (like Shoulder x-axis) have signs flipped to match adjacent bones.
-* Hips's orientation matches rootQ in Unity and is not intended for swing-twist.
+* Hips' orientation matches rootQ in Unity and is not intended for swing-twist.
 
 # Bone rotation
 
@@ -35,7 +35,7 @@ The neutral pose, aka motorcycle pose, can be seen in avatar's muscle settings i
 and accessed by Unity internal method `Avatar.GetPreRotation`.
 The rotation is **expressed by swing-twist angles**, instead of euler angles or quaternion,
 for compatibility with Unity's muscle system and easier interpolation.
-Here is C# for computing bone's rotation:
+Here is C# code for computing bone rotation, assuming calibrated orientation.
 
 ```
 boneLocalRotation = boneLocalNeutralRotation * SwingTwist(angles);
