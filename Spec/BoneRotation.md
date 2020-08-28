@@ -25,7 +25,7 @@ There are a few things worth noting in the table.
 * Finger orientations apply to all three bones Proximal/Intermediate/Distal.
 * Axes for right limbs can be derived from left ones by flipping signs of ±Y and ±Z.
 * X-axis may be the opposite of bone direction, because rotation sign is baked into it.
-* Some axes implicitly used by Mecanim (like Shoulder x-axis) have signs flipped to match adjacent bones.
+* Some axes implicitly used by Mecanim have signs flipped to match handedness of adjacent bones.
 * Hips' orientation matches rootQ in Unity and is not intended for swing-twist.
 
 # Bone rotation
