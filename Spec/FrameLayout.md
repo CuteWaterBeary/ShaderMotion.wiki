@@ -35,8 +35,8 @@ Most slots store swing-twist angles, in the order of XYZ, scaled from [-180°, +
 
 Hips bone is an exception because it can translate and rotate freely.
 Its rotation is represented by rotation matrix to avoid discontinuity in swing-twist or quaternion.
-Slot 6~8 and 9~11 store the second and third column of the rotation matrix, i.e. its y-axis and z-axis.
-Its position (relative to origin) is scaled from [-2 humanScale, +2 humanScale] to [-1, +1],
-where humanScale is the height of Hips bone in T-pose, for compatibility with rootT in Unity.
+Slot 6~8 and 9~11 store the second and third column of the rotation matrix, i.e. its y-axis and z-axis,
+scaled by (the height of Hips bone in T-pose) / 2.
+Its position (relative to origin) is scaled from [-2, +2] to [-1, +1].
 The scaled position is divided into two parts which approximate integral & fractional parts
 (see encoding scheme section), and are put separately into slot 0~2 and 3~5.
