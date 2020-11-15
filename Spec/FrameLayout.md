@@ -14,8 +14,8 @@ Currently, a humanoid avatar occupies the first three columns.
 |:------|:---------------------|:------|:--------------|:--------|:------------|
 | 0~2   | Hips (position high) | 45~47 | LeftShoulder  | 90~93   | LeftThumb   |
 | 3~5   | Hips (position low)  | 48~50 | RightShoulder | 94~97   | LeftIndex   |
-| 6~8   | Hips (y-axis)        | 51~53 | LeftUpperArm  | 98~101  | LeftMiddle  |
-| 9~11  | Hips (z-axis)        | 54~56 | RightUpperArm | 102~105 | LeftRing    |
+| 6~8   | Hips (scaled y-axis) | 51~53 | LeftUpperArm  | 98~101  | LeftMiddle  |
+| 9~11  | Hips (scaled z-axis) | 54~56 | RightUpperArm | 102~105 | LeftRing    |
 | 12~14 | Spine                | 57~59 | LeftLowerArm  | 106~109 | LeftLittle  |
 | 15~17 | Chest                | 60~62 | RightLowerArm | 110~113 | RightThumb  |
 | 18~20 | UpperChest           | 63~65 | LeftHand      | 114~117 | RightIndex  |
@@ -33,10 +33,10 @@ Most slots store swing-twist angles, in the order of XYZ, scaled from [-180°, +
 * LeftEye/RightEye angles are stored in the order of YZ.
 * LeftToes/RightToes have only Z angles.
 
-Hips bone is an exception because it can translate and rotate freely.
-Its rotation is represented by rotation matrix to avoid discontinuity in swing-twist or quaternion.
-Slot 6~8 and 9~11 store the second and third column of the rotation matrix, i.e. its y-axis and z-axis,
-scaled by (the height of Hips bone in T-pose) / 2.
-Its position (relative to origin) is scaled from [-2, +2] to [-1, +1].
-The scaled position is divided into two parts which approximate integral & fractional parts
-(see encoding scheme section), and are put separately into slot 0~2 and 3~5.
+# Special handling of Hips
+
+Hips bone is an exception because it can translate and rotate freely, relative to the origin of recording space. It also need to encode _avatar scale_ (the height of Hips bone in T-pose) for retargeting.
+
+Its position is scaled down by a factor of 2, encoded into two parts which approximate integral & fractional parts (see encoding scheme section), and put separately into slot 0~2 and 3~5. The scaling factor is chosen so that the normal range of motion will have integral part equal zero, which makes possible for sloppy decoders to skip decoding the integral part.
+
+Its rotation is represented by rotation matrix to avoid discontinuity in swing-twist or quaternion representation. Slot 6~8 and 9~11 store the second and third column of the rotation matrix, i.e. its y-axis and z-axis, scaled appropriately so that `length(scaled y-axis)/length(scaled z-axis)` equals the avatar scale.
